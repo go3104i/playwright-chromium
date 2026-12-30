@@ -6,6 +6,11 @@ cd "${ROOT}"
 
 echo "install: ROOT=${ROOT}"
 
+if [ -d /agent ] && [ -w /agent ]; then
+  ln -sfn "${ROOT}/environment" /agent/environment
+  echo "install: linked /agent/environment -> ${ROOT}/environment"
+fi
+
 npm install --no-save @playwright/mcp@latest playwright@latest
 npx playwright install --with-deps chromium
 
