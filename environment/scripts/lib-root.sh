@@ -1,2 +1,3 @@
 # shellcheck disable=SC2034
-PW_CHROMIUM_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+_LIB_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+PW_CHROMIUM_ROOT="$(cd "${_LIB_DIR}/../.." && pwd)"
